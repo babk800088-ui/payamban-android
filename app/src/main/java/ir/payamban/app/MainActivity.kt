@@ -53,7 +53,7 @@ class MainActivity : Activity() {
         search = EditText(this).apply {
             hint = "جست‌وجو در پیام‌های ذخیره‌شده"
             textSize = 14f
-            singleLine = true
+            isSingleLine = true
         }
         root.addView(search, LinearLayout.LayoutParams(-1, -2))
         search.addTextChangedListener(SimpleWatcher { render() })

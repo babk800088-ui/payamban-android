@@ -33,6 +33,23 @@ jobs:
           test -n "$SIGNING_STORE_PASSWORD" || (echo "Missing SIGNING_STORE_PASSWORD repository secret" && exit 1)
           test -n "$SIGNING_KEY_PASSWORD" || (echo "Missing SIGNING_KEY_PASSWORD repository secret" && exit 1)
           gradle :app:assembleRelease :app:bundleRelease
+      - name: Generate Cafe Bazaar BIN
+        env:
+          SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+          SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+        run: |
+          curl -fL https://github.com/cafebazaar/bundle-signer/releases/download/v0.1.13/bundlesigner-0.1.13.jar -o bundlesigner.jar
+          mkdir -p app/build/outputs/bazaar
+          java -jar bundlesigner.jar genbin -v \
+            --bundle app/build/outputs/bundle/release/app-release.aab \
+            --bin app/build/outputs/bazaar/ \
+            --v2-signing-enabled true \
+            --v3-signing-enabled false \
+            --ks app/payamban-release.jks \
+            --ks-key-alias "${SIGNING_KEY_ALIAS:-payamban}" \
+            --ks-pass "env:SIGNING_STORE_PASSWORD" \
+            --key-pass "env:SIGNING_KEY_PASSWORD"
       - name: Upload signed release files
         uses: actions/upload-artifact@v4
         with:
@@ -40,4 +57,5 @@ jobs:
           path: |
             app/build/outputs/apk/release/app-release.apk
             app/build/outputs/bundle/release/app-release.aab
+            app/build/outputs/bazaar/app-release.bin
           if-no-files-found: error

@@ -6,7 +6,7 @@ android {
     namespace = "ir.payamban.app"
     compileSdk = 35
     defaultConfig {
-        applicationId = "ir.payamban.app"
+        applicationId = "ir.babak808.payampas"
         minSdk = 23
         targetSdk = 35
         versionCode = 1

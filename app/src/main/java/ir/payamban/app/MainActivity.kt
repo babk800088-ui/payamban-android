@@ -41,7 +41,7 @@ class MainActivity : Activity() {
             setPadding(20, 20, 20, 20)
             setBackgroundColor(Color.rgb(16, 24, 40))
         }
-        header.addView(label("پیام‌نگهدار", 27, Color.WHITE, true))
+        header.addView(label("پیام‌پس", 27, Color.WHITE, true))
         header.addView(label("بایگانی اعلان‌های پیام‌رسان‌ها", 14, Color.rgb(203, 213, 225)))
         root.addView(header, LinearLayout.LayoutParams(-1, -2))
         val access = Button(this).apply {
